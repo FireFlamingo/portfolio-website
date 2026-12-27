@@ -1,0 +1,81 @@
+/* This print is the original 144-pixel bird from the Flamingo study. */
+.signature{position:relative;width:clamp(58px,4.65vw,86px);aspect-ratio:1}
+.signature img{width:100%;height:auto}
+.signature.igniting img{opacity:0}
+.signature.airborne{visibility:hidden}
+.flight{
+  position:fixed;inset:0 auto auto 0;z-index:11;pointer-events:none;
+  will-change:transform;transition:opacity .2s;
+}
+.flight.over-copy{opacity:.18}
+@media print,(prefers-reduced-motion:reduce){
+  .flight{display:none}
+  .signature.airborne{visibility:visible}
+}
+@keyframes index-unfold {from{opacity:0;transform:translateY(-9px) scaleY(.94)}}
+@media(prefers-reduced-motion:no-preference){
+  .jump:not([hidden]){animation:index-unfold .23s var(--ease);transform-origin:top right}
+}
+@media(max-width:740px){.signature{width:48px}}
+@media(max-height:510px) and (orientation:landscape){.signature{width:44px}}
+
+/* Each result keeps its own place. The left column and existing rows
+   stay put while the next result enters on a wide screen. */
+@media(min-width:761px){
+  .research-layout{
+    padding-block:clamp(72px,8.7svh,var(--space)) clamp(44px,5.5svh,var(--space));
+    min-height:min(100svh,82vw);
+    align-content:center;
+  }
+  #research .research-art{justify-content:space-between;gap:3.5vw}
+  .findings article{padding-block:clamp(16px,min(2vw,2.45svh),54px) clamp(22px,min(2.95vw,3.35svh),74px)}
+  .findings .mono{margin-bottom:.9em}
+  .findings article p:last-child{margin-top:.66em}
+  .findings .also{padding-top:1em}
+  .research-art .film{padding-bottom:clamp(12px,1.9vw,44px)}
+}
+@media(min-width:761px) and (min-aspect-ratio:17/10){
+  .findings article{padding-block:clamp(14px,2svh,42px) clamp(20px,2.72svh,60px)}
+  .findings .mono{margin-bottom:.78em}
+}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+  #research.pinned::after{content:"";display:block;height:62svh}
+  .pinned .research-layout{position:sticky;top:0}
+  #research:not(.pinned) .research-art{align-self:start;position:sticky;top:5svh;gap:min(5vw,5svh)}
+  #research:not(.pinned) h2{font-size:min(9.8vw,19svh,16rem)}
+  #research:not(.pinned) .film{max-width:72svh}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sequence .findings>*{
+    transition:transform .76s var(--ease) var(--delay,0ms),opacity .38s ease-out var(--delay,0ms);
+  }
+  .sequence .findings>:not(.arrived){
+    transform:translateX(calc(100% + var(--pad)));opacity:0;pointer-events:none;
+  }
+}
+@media print{
+  #research.pinned::after{display:none}
+  .sequence .findings>*{transform:none!important;opacity:1!important}
+}
+
+
+/* The same cream and vermilion ink around a full colour portrait. */
+.desk{position:relative;isolation:isolate;margin:2.8vw 0 0;width:99%;transform:rotate(-2deg)}
+.desk img{width:100%;height:auto;filter:brightness(1.12) drop-shadow(-.32em .22em 0 var(--red))}
+.desk::before{
+  content:"";position:absolute;z-index:-1;
+  inset:6% 13% 4% 15%;transform:rotate(6deg);
+  background:radial-gradient(circle, var(--red) 1.1px,transparent 1.4px) 0 0 / 5px 5px;
+  clip-path:ellipse(49% 49%);
+}
+@media(min-width:761px){
+  .about-head{position:sticky;top:10svh}
+  .intro-copy>p:first-child{font-size:clamp(2rem,3.35vw,5.3rem)}
+  .ending-links .resume-link{margin-left:auto}
+}
+@media(max-width:760px){
+  .desk{width:min(94%,435px);margin:1.3em auto 0}
+}
+@media(max-width:48rem){
+  .ending-links .resume-link{margin-top:.45em}
+}

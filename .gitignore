@@ -18,3 +18,13 @@ Amogh Toshniwal - Portfolio.html
 # ── OS / editor noise ──
 .DS_Store
 Thumbs.db
+
+# Older portfolio, prototypes and local test material
+/app.js
+/photos/
+/checks/
+/new/
+*.zip
+*.tar
+.env*
+node_modules/

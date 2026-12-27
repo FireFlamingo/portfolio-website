@@ -1,0 +1,300 @@
+#competitions {
+  display: grid;
+  grid-template-columns: min(52.3%, 73rem) min(42%, 59rem);
+  justify-content: center;
+  align-items: center;
+  column-gap: min(5.7%, 8rem);
+  padding: clamp(70px, 8.5vw, 175px) var(--pad);
+  background: var(--red);
+  color: var(--ink);
+}
+
+#competitions .standings,
+#competitions .album {
+  container-type: inline-size;
+}
+
+#competitions h2 {
+  margin: 0 0 .31em -.022em;
+  font-size: 20.36cqw;
+}
+
+#competitions button { border-radius: 0; }
+
+/* Standings */
+#competitions .events {
+  list-style: none;
+  padding: 0;
+  border-bottom: 1px solid;
+}
+
+#competitions .events li {
+  border-top: 1px solid;
+}
+
+#competitions .events p {
+  display: none;
+}
+
+#competitions .events button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  column-gap: .6em;
+  width: 100%;
+  min-height: max(48px, 9.5cqw);
+  padding: .48em 3%;
+  font-size: clamp(1.125rem, 3.7cqw, 2.7rem);
+  font-weight: 625;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  transition: background-color .18s, color .18s;
+}
+
+
+#competitions .events b {
+  font-size: .8em;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  text-align: right;
+}
+
+#competitions .events [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+
+#competitions .events button:focus-visible {
+  outline-offset: -5px;
+}
+
+/* Mounted print */
+#competitions figure {
+  position: relative;
+  padding: 3.6%;
+  background: var(--paper);
+  box-shadow: .3cqw .6cqw .8cqw #28150838, 1cqw 2cqw 5cqw #44170835;
+  transform: rotate(3deg);
+}
+
+#competitions figure::before,
+#competitions figure::after {
+  content: "";
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#competitions figure::before {
+  top: -.7cqw;
+  left: -.7cqw;
+}
+
+#competitions figure::after {
+  bottom: -.7cqw;
+  right: -.7cqw;
+  transform: rotate(180deg);
+}
+
+#competitions .photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper);
+}
+
+#competitions .photo {
+  cursor: zoom-in;
+}
+
+#competitions .photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Crop only inside the print. The dialog always has the entire photograph. */
+#competitions .photo[data-frame="commit-1-hackathon"] img { object-position: 50% 48% }
+#competitions .photo[data-frame="byteme-ctf-2026"] img {
+  transform: scale(1.52);
+  transform-origin: 45% 51%;
+}
+#competitions .photo[data-frame="kurukshetra"] img {
+  transform: scale(1.16);
+  transform-origin: 87% 0;
+}
+
+#competitions .photo svg {
+  position: absolute;
+  bottom: 2.5cqw;
+  right: 2.5cqw;
+  width: max(34px, 7.6cqw);
+  height: auto;
+  padding: 1.6cqw;
+  background: var(--paper);
+  transition: background-color .2s;
+  z-index: 1;
+}
+
+#competitions figcaption {
+  display: grid;
+  gap: .3em;
+  padding: 3.5% 4% 1% 0;
+  font-size: max(.9rem, 3.15cqw);
+  line-height: 1.32;
+}
+
+#competitions figcaption strong {
+  font-size: 1.36em;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+#competitions figcaption span {
+  min-height: 2.64em;
+  text-wrap: pretty;
+}
+
+/* Album controls */
+#competitions .pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: max(1.25rem, 5cqw);
+  margin-top: 9cqw;
+}
+
+#competitions .pager span {
+  font-size: max(.875rem, 2.95cqw);
+}
+
+#competitions .pager button,
+#competitions .close {
+  display: grid;
+  place-items: center;
+  width: max(46px, 9.5cqw);
+  aspect-ratio: 1;
+  border: 1.5px solid var(--ink);
+  font-size: max(1.4rem, 4.8cqw);
+  transition: background-color .2s, color .2s;
+}
+
+#competitions .pager button { width: auto; aspect-ratio: auto; padding: .5em 1em; min-height: 44px; font-size: max(1rem, 3cqw); }
+body:has(#competitions dialog[open]) { overflow: hidden }
+
+/* Original colour photograph */
+#competitions dialog {
+  max-width: 94vw;
+  max-height: 96dvh;
+  padding: 10px 10px 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: none;
+  overscroll-behavior: contain;
+}
+
+#competitions dialog::backdrop {
+  background: rgb(16 16 13 / .9);
+}
+
+#competitions dialog img {
+  max-height: calc(96dvh - 72px);
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+#competitions dialog p {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding-right: 50px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#competitions .close {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 44px;
+  border: none;
+  font-size: 1.35rem;
+}
+
+#competitions .close:focus-visible { outline-offset: -3px; }
+
+@media (hover: hover) {
+  #competitions .events button[aria-pressed="false"]:hover { background: #1919151a; }
+
+  #competitions .photo:hover svg { background: var(--red); }
+  #competitions .pager button:hover,
+  #competitions .close:hover { background: var(--ink); color: var(--paper); }
+}
+
+@media (max-width: 760px) {
+  #competitions {
+    grid-template-columns: 100%;
+    row-gap: clamp(38px, 10vw, 64px);
+  }
+
+  #competitions .events button {
+    grid-template-columns: 1fr auto;
+    font-size: clamp(1rem, 4.95cqw, 1.4rem);
+    min-height: clamp(46px, 14cqw, 60px);
+  }
+  #competitions .events b { font-size: max(.875rem,.8em) }
+
+  #competitions .album {
+    width: min(94%, 34rem);
+    justify-self: center;
+  }
+}
+
+/* Team credit and moving ink on the selected results line. */
+#competitions{overflow:clip;isolation:isolate;padding-block:clamp(74px,7.3vw,168px)}
+#competitions h2{margin-bottom:.18em}
+.team-line{
+  display:flex;align-items:center;gap:.6em;
+  margin:0 0 1.3em;
+  font-size:clamp(1.2rem,4.5cqw,3.2rem);
+  font-weight:760;letter-spacing:-.055em;
+}
+.team-line span{
+  display:inline-block;transform:rotate(-2deg);
+  font:400 1.07em/1 Anton,sans-serif;text-transform:uppercase;
+  color:var(--paper);background:var(--ink);letter-spacing:0;
+  padding:.25em .4em .22em;
+  box-shadow:.12em .13em var(--paper);
+}
+.team-line em{transform:skewX(-6deg)}
+#competitions .album {position:relative}
+#competitions .departing{position:absolute;inset:0 0 auto;z-index:3;pointer-events:none}
+#competitions .photo[data-frame="byteme-trophy"] img {object-position:50% 94%}
+#competitions .events button{position:relative;isolation:isolate;overflow:hidden}
+#competitions .events button::before{
+  content:attr(data-rank) "   " attr(data-rank) "   " attr(data-rank) "   " attr(data-rank) "   " attr(data-rank) "   " attr(data-rank);
+  position:absolute;top:50%;left:0;z-index:-1;
+  white-space:pre;pointer-events:none;
+  font:400 max(57px,11cqw)/1 Anton,sans-serif;
+  letter-spacing:-.025em;text-transform:uppercase;
+  transform:translate(-2%,-50%) skewX(-11deg);opacity:0;
+  color:var(--paper);transition:opacity .22s;
+}
+#competitions .events button:is(:hover,:focus-visible)[aria-pressed=true]::before{opacity:.15;animation:result-roll 6s linear infinite}
+@keyframes result-roll {
+  from{transform:translate(-2%,-50%) skewX(-11deg)}
+  to{transform:translate(-52%,-50%) skewX(-11deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #competitions .events button:is(:hover,:focus-visible)[aria-pressed=true]::before{animation:none}
+}

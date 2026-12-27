@@ -1,0 +1,92 @@
+/* Shared paper, ink and type come from site.css. */
+body{font-size:clamp(1.05rem,1.4vw,1.5rem);overflow-wrap:anywhere}
+.wrap{width:min(calc(100% - 2 * var(--pad)),100rem);margin-inline:auto}
+header,.lead,.research footer{background:var(--red)}
+header nav,header a,.source{display:flex;align-items:center;gap:.6em;font-weight:630}
+header nav{justify-content:space-between;padding-block:clamp(12px,1.7vw,32px);font-size:clamp(1rem,1.28vw,1.4rem)}
+header a{min-height:44px}
+header a:hover{text-decoration:underline;text-underline-offset:.22em}
+header img{width:clamp(44px,4.4vw,76px);height:auto}
+header span,.source span{font:1.35em/1 Arial,sans-serif}
+.projects header nav{border-bottom:1.5px solid}
+.spread,.note:has(.print){
+  display:grid;grid-template-columns:minmax(0,43fr) minmax(0,51fr);
+  gap:6%;align-items:center;padding-block:clamp(60px,6.4vw,116px)
+}
+h1,footer strong{
+  font:400 min(11vw,12rem)/1 Anton,Impact,sans-serif;
+  text-transform:uppercase;letter-spacing:-.03em;margin:.16em 0 .21em -.018em
+}
+.weightlens h1{font-size:min(8vw,8.65rem)}
+.anonium h1{font-size:min(9.8vw,10.7rem)}
+.quick-heal-antifraud h1{font-size:min(8.3vw,9rem)}
+h1 span{display:block;color:var(--red)}
+p{max-width:49ch;text-wrap:pretty}
+.intro{font-size:clamp(1.22rem,1.92vw,2.1rem);font-weight:550;line-height:1.25;letter-spacing:-.035em;max-width:36ch}
+.source{background:var(--ink);color:var(--paper);margin-top:1.8em;padding:.8em 1.15em;width:fit-content;font-size:.93em}
+.source:hover{background:var(--paper);color:var(--ink)}
+.source:focus-visible{outline-color:var(--ink)}
+.print{display:block;cursor:zoom-in;border:1px solid var(--ink);box-shadow:-.33em .35em var(--ink);background:var(--paper)}
+.print img{width:100%;height:auto}
+.print:hover,.print:focus-visible{box-shadow:-.44em .46em var(--ink)}
+figcaption{text-align:center;margin-top:1.8em}
+.sodyx .prints{display:flex;justify-content:center;padding:4% 0 8%}
+.sodyx .print{position:relative;width:39%;flex:none;padding:.8%}
+.sodyx .print:first-child{transform:translate(28%,6%) rotate(-11deg)}
+.sodyx .print:nth-child(2){z-index:1;transform:rotate(2deg)}
+.sodyx .print:last-child{transform:translate(-28%,6%) rotate(11deg)}
+.sodyx .print:is(:hover,:focus-visible){z-index:2}
+.notes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5%;padding-block:clamp(56px,6vw,104px)}
+.note{padding-top:1.3em;border-top:2px solid}
+.note h2{font-size:clamp(1.65rem,2.85vw,3.2rem);line-height:1.08;letter-spacing:-.05em;font-weight:590;margin-bottom:.5em;text-wrap:balance}
+.note p,.advice p{font-weight:450;letter-spacing:-.015em}
+.weightlens .notes{display:block;padding-block:0}
+.weightlens .note:first-child{border:0;grid-template-columns:minmax(0,51fr) minmax(0,43fr)}
+.weightlens .note:first-child .print{grid-area:1/1}
+.note .print:hover,.note .print:focus-visible{box-shadow:-.44em .46em var(--red)}
+
+/* A single print from the research filmstrip. */
+.research .lead,footer{background:var(--ink);color:var(--paper)}
+.research .spread{grid-template-columns:minmax(0,57fr) minmax(0,37fr);padding-block:clamp(54px,5vw,92px)}
+.research .lead .mono,footer .mono{color:#ff806a}
+.research figure{justify-self:center}
+.research .prints{width:fit-content;margin:auto;transform:rotate(3deg)}
+.research .print{padding:.42em;border:none;box-shadow:-.4em .42em var(--red)}
+.research .print img{width:auto;height:auto;max-height:min(39vw,42rem)}
+.research figcaption.mono{color:var(--paper);margin-top:2.8em}
+.advice{border-top:1px solid #fff5dc88;padding-top:1.2em;margin-top:1.6em;max-width:49ch}
+.advice h2{margin-bottom:.82em}
+footer a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.75em;padding-block:clamp(40px,4.4vw,78px)}
+footer .mono{grid-column:1/-1}
+footer strong{font-size:min(6.8vw,7.4rem);margin:0}
+footer a:hover strong,footer a:focus-visible strong{color:var(--red)}
+footer [aria-hidden]{font:400 min(9vw,10rem)/.9 Arial,sans-serif}
+.research footer,.research footer .mono{color:var(--ink)}
+.research footer a:hover strong,.research footer a:focus-visible strong{text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.1em;color:inherit}
+
+@media(max-width:800px){
+  body{--pad:5vw}
+  header nav{font-size:clamp(.92rem,3vw,1.1rem)}
+  header a{gap:.32em}
+  .spread,.notes,.note:has(.print),.research .spread,.weightlens .note:first-child{
+    grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:2.65rem;padding-block:3rem
+  }
+  h1{font-size:min(24vw,9rem)}
+  .weightlens h1{font-size:min(18vw,8rem)}
+  .anonium h1{font-size:min(22vw,9rem)}
+  .quick-heal-antifraud h1{font-size:min(17vw,7.3rem)}
+  .source{margin-top:1.4em}
+  .sodyx figure{width:min(98%,31rem);margin:auto}
+  .weightlens .note:first-child .print{grid-area:auto}
+  .research .print img{max-height:32rem;max-width:67vw}
+  footer strong{font-size:min(11vw,4.7rem)}
+  footer [aria-hidden]{font-size:12vw}
+}
+@media(max-width:440px){
+  header nav{gap:.9rem}
+  header a{max-width:49%;line-height:1.1;text-wrap:balance}
+  .research header a:last-child{max-width:7.2em}
+}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+}
