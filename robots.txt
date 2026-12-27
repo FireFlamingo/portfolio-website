@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://amogh-toshniwal-offset.amogh-cybersec.chatgpt.site/sitemap.xml
+Sitemap: https://amoghtoshniwal.tech/sitemap.xml
